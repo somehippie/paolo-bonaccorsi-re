@@ -265,7 +265,16 @@
 
   /* ---------- buying: what a home costs per month ---------- */
 
-  var RATES = { 30: 7.21, 15: 6.54 };   // Freddie Mac PMMS, November 25, 2026
+  // Freddie Mac PMMS, November 25, 2026; the 7/6 ARM is Mortgage Research Center's conforming average, November 25, 2026 (via Fortune)
+  var RATES = { 30: 7.21, 15: 6.54, arm7: 6.65 };
+  var RATE_SRC = {
+    30: "Freddie Mac's 30-year fixed average, November 25, 2026",
+    15: "Freddie Mac's 15-year fixed average, November 25, 2026",
+    arm7: "Mortgage Research Center's 7-year ARM average for conforming loans, November 25, 2026"
+  };
+  var ARM_CAP = 5;   // Fannie Mae standard 7/6 SOFR ARM (plan 4928): 5 points first change, 1 after, 5 for life
+  var TERM_TEXT = { 30: '30 years', 15: '15 years', arm7: '7-year ARM' };
+  function termOf(v) { v = String(v); return v === '15' ? '15' : v === 'arm7' ? 'arm7' : '30'; }
   var buy = (function () {
     var form = doc.getElementById('calc-buy');
     if (!form) return null;
@@ -273,7 +282,14 @@
       total: $('[data-out="total"]', form),
       mini: $('[data-out="mini"]', form),
       downCash: $('[data-out="down-cash"]', form),
-      rateTerm: $('[data-out="rate-term"]', form),
+      rateSrc: $('[data-out="rate-src"]', form),
+      armHelp: $('[data-out="arm-help"]', form),
+      arm: $('[data-out="arm"]', form),
+      armBalance: $('[data-out="arm-balance"]', form),
+      armCapRate: $('[data-out="arm-cap-rate"]', form),
+      armCapPi: $('[data-out="arm-cap-pi"]', form),
+      armRefiRate: $('[data-out="arm-refi-rate"]', form),
+      armRefiPi: $('[data-out="arm-refi-pi"]', form),
       pmi: $('[data-out="pmi"]', form),
       bar: $('svg[data-bar="buy"]', form),
       ledger: $('[data-ledger="buy"]', form),
@@ -284,7 +300,7 @@
 
     function read() {
       var f = form.elements;
-      var years = parseInt((form.querySelector('input[name="years"]:checked') || {}).value, 10) === 15 ? 15 : 30;
+      var years = termOf((form.querySelector('input[name="years"]:checked') || {}).value);
       return {
         price: clamp(parseNum(f.price.value) || 0, 0, 1e9),
         down: clamp(isNaN(parseNum(f.down.value)) ? 0 : parseNum(f.down.value), 0, 100),
@@ -297,12 +313,33 @@
     }
     function compute(s) {
       var loan = s.price * (1 - s.down / 100);
-      var r = s.rate / 100 / 12, n = s.years * 12;
-      var pi = loan <= 0 ? 0 : (r > 0 ? loan * r / (1 - Math.pow(1 + r, -n)) : loan / n);
+      var n = (s.years === '15' ? 15 : 30) * 12;
+      var pi = payment(loan, s.rate, n);
       var tax = s.price * s.tax / 100 / 12;
       var ins = s.ins / 12;
       var hoa = s.hoa;
-      return { loan: loan, cash: s.price - loan, pi: pi, tax: tax, ins: ins, hoa: hoa, total: pi + tax + ins + hoa };
+      var res = { loan: loan, cash: s.price - loan, pi: pi, tax: tax, ins: ins, hoa: hoa, total: pi + tax + ins + hoa };
+      if (s.years === 'arm7') {
+        var bal = balanceAfter(loan, s.rate, n, 84);
+        res.arm = {
+          balance: bal,
+          capRate: s.rate + ARM_CAP,
+          capPi: payment(bal, s.rate + ARM_CAP, n - 84),
+          refiRate: RATES[30],
+          refiPi: payment(bal, RATES[30], 360)
+        };
+      }
+      return res;
+    }
+    function payment(principal, ratePct, months) {
+      if (principal <= 0) return 0;
+      var r = ratePct / 100 / 12;
+      return r > 0 ? principal * r / (1 - Math.pow(1 + r, -months)) : principal / months;
+    }
+    function balanceAfter(principal, ratePct, months, paid) {
+      var r = ratePct / 100 / 12, p = payment(principal, ratePct, months);
+      if (r === 0) return Math.max(0, principal - p * paid);
+      return Math.max(0, principal * Math.pow(1 + r, paid) - p * (Math.pow(1 + r, paid) - 1) / r);
     }
     function drawOnly() { drawBar(out.bar, segs, 0); }
     function render(announceIt) {
@@ -310,7 +347,16 @@
       out.total.textContent = money(c.total);
       if (out.mini) out.mini.textContent = money(c.total);
       out.downCash.textContent = money(c.cash);
-      out.rateTerm.textContent = s.years + '-year';
+      out.rateSrc.textContent = RATE_SRC[s.years];
+      out.armHelp.hidden = s.years !== 'arm7';
+      out.arm.hidden = !c.arm;
+      if (c.arm) {
+        out.armBalance.textContent = money(c.arm.balance);
+        out.armCapRate.textContent = pctText(c.arm.capRate);
+        out.armCapPi.textContent = money(c.arm.capPi);
+        out.armRefiRate.textContent = pctText(c.arm.refiRate);
+        out.armRefiPi.textContent = money(c.arm.refiPi);
+      }
       out.pmi.hidden = !(s.down < 20 && c.loan > 0);
       segs = [
         { cls: 'seg-accent', label: 'Principal and interest', value: c.pi },
@@ -383,7 +429,7 @@
     wrap.hidden = list.length === 0;
     list.forEach(function (sc, i) {
       var tr = doc.createElement('tr');
-      [money(sc.price), pctText(sc.down), pctText(sc.rate), sc.years + ' years', money(sc.total)].forEach(function (t, j) {
+      [money(sc.price), pctText(sc.down), pctText(sc.rate), TERM_TEXT[termOf(sc.years)], money(sc.total)].forEach(function (t, j) {
         var td = doc.createElement('td'); td.textContent = t;
         if (j !== 3) td.className = 'num';
         tr.appendChild(td);

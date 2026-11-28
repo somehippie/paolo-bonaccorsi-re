@@ -104,6 +104,7 @@ It copies the v2 files to the root, rewrites the `../` paths, removes the previe
 |---|---|---|
 | Alameda County and Bay Area medians, county sales change, California days to sell | `.snapshot` in `index.html` | C.A.R. monthly Home Sales and Price Report, county table |
 | 30- and 15-year rates | `.snapshot`, the rate field and its help text in `index.html`, `RATES` in `site.js` | Freddie Mac Primary Mortgage Market Survey, weekly |
+| 7-year ARM (7/6) rate | the `.snapshot` record and `RATES.arm7` / `RATE_SRC.arm7` in `site.js` | Mortgage Research Center daily ARM averages (Fortune publishes them as "Current ARM mortgage rates report"); caps from Fannie Mae's Standard ARM Plan Matrix, plan 4928 |
 | Example price | `b-price` and `s-price` values and their help text | The same C.A.R. county median |
 | Property tax default | `b-tax` value and help text | Alameda County rate for tax rate area 12-013, new each fiscal year |
 

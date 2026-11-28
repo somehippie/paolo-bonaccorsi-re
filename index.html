@@ -420,14 +420,16 @@
           <div class="field">
             <label for="b-rate">Interest rate</label>
             <div class="affix"><input id="b-rate" name="rate" class="re-figure" inputmode="decimal" autocomplete="off" value="7.21" aria-describedby="b-rate-help" data-kind="pct"><span class="post" aria-hidden="true">%</span></div>
-            <p class="help" id="b-rate-help">Freddie Mac's <span data-out="rate-term">30-year</span> average, November 25, 2026. Your quote will differ.</p>
+            <p class="help" id="b-rate-help"><span data-out="rate-src">Freddie Mac's 30-year fixed average, November 25, 2026</span>. Your quote will differ.</p>
           </div>
           <fieldset class="field seg">
             <legend>Loan term</legend>
             <div class="seg-options">
               <label><input type="radio" name="years" value="30" checked><span>30 years</span></label>
               <label><input type="radio" name="years" value="15"><span>15 years</span></label>
+              <label><input type="radio" name="years" value="arm7"><span>7-year ARM</span></label>
             </div>
+            <p class="help" data-out="arm-help" hidden>Fixed for 7 years, then the rate adjusts every 6 months for the rest of a 30-year loan.</p>
           </fieldset>
           <div class="field">
             <label for="b-tax">Property tax rate</label>
@@ -456,6 +458,19 @@
             <thead><tr><th scope="col"><span class="sr-only">Key</span></th><th scope="col">Item</th><th scope="col" class="num">Per month</th><th scope="col" class="num">Share</th></tr></thead>
             <tbody data-ledger="buy"></tbody>
           </table>
+          <div class="arm-out" data-out="arm" hidden>
+            <p class="out-label">After year 7</p>
+            <table class="ledger">
+              <caption class="sr-only">What happens when the 7-year ARM starts to adjust</caption>
+              <tbody>
+                <tr><th scope="row">Loan balance left after 7 years</th><td class="num re-figure" data-out="arm-balance"></td></tr>
+                <tr><th scope="row">Principal and interest if the rate rises the most the loan allows, to <span class="re-figure" data-out="arm-cap-rate"></span></th><td class="num re-figure" data-out="arm-cap-pi"></td></tr>
+                <tr><th scope="row">Principal and interest if you refinance that balance into a 30-year fixed at today&rsquo;s <span class="re-figure" data-out="arm-refi-rate"></span></th><td class="num re-figure" data-out="arm-refi-pi"></td></tr>
+              </tbody>
+            </table>
+            <p class="note">Many 7-year ARMs use Fannie Mae&rsquo;s standard caps: the rate can rise up to 5 points at the first change, 1 point at each change after that, and never more than 5 points over the starting rate. Check the caps on your own Loan Estimate.</p>
+            <p class="note">A 7-year ARM can lower the payment for the years you&rsquo;re most likely to stay. Plans to refinance or sell before it adjusts depend on rates, your income and the home&rsquo;s value at the time, and refinancing has its own closing costs.</p>
+          </div>
           <p class="note" data-out="pmi" hidden>With less than 20% down, most lenders add mortgage insurance on top of this. Ask for a quote.</p>
           <p class="note">California resets property tax to your purchase price, so expect a one-time supplemental tax bill after you close.</p>
           <p class="note">An estimate, not a loan offer. A lender's Loan Estimate has the real numbers.</p>
@@ -540,8 +555,9 @@
         <div><dt>California median days to sell</dt><dd class="v re-figure">29 days</dd><dd class="d">October 2026, down from 32 a year earlier</dd></div>
         <div><dt>30-year fixed mortgage, U.S. average</dt><dd class="v re-figure">7.21%</dd><dd class="d">November 25, 2026; 6.23% a year earlier</dd></div>
         <div><dt>15-year fixed mortgage, U.S. average</dt><dd class="v re-figure">6.54%</dd><dd class="d">November 25, 2026; 5.51% a year earlier</dd></div>
+        <div><dt>7-year ARM (7/6), U.S. average</dt><dd class="v re-figure">6.65%</dd><dd class="d">Conforming loans, November 25, 2026</dd></div>
       </dl>
-      <p class="re-small sources">Sources: <a href="https://www.car.org/aboutus/mediacenter/newsreleases/2026releases/October2026sales">C.A.R. October 2026 Home Sales and Price Report</a>, released November 17, 2026; <a href="https://www.freddiemac.com/pmms">Freddie Mac Primary Mortgage Market Survey</a>, November 25, 2026.</p>
+      <p class="re-small sources">Sources: <a href="https://www.car.org/aboutus/mediacenter/newsreleases/2026releases/October2026sales">C.A.R. October 2026 Home Sales and Price Report</a>, released November 17, 2026; <a href="https://www.freddiemac.com/pmms">Freddie Mac Primary Mortgage Market Survey</a>, November 25, 2026; Mortgage Research Center ARM averages as of November 25, 2026, reported by <a href="https://fortune.com/article/current-arm-mortgage-rates-11-26-2026/">Fortune</a>; caps from Fannie Mae&rsquo;s <a href="https://singlefamily.fanniemae.com/media/document/pdf/standard-arm-plan-matrix">Standard ARM Plan Matrix</a> (plan 4928).</p>
     </div>
   </section>
 

@@ -393,3 +393,8 @@ footer > p { max-width: 70ch; }
   body[data-print="steps"] #process [role="tabpanel"] { display: block !important; }
   body[data-print="steps"] .section-lede { display: none; }
 }
+
+/* 7-year ARM: what happens at the first adjustment */
+.arm-out { display: grid; gap: var(--space-3); }
+.arm-out .ledger th { font-weight: 400; text-align: left; color: var(--ink-soft); }
+.arm-out .ledger td { font-weight: 600; vertical-align: top; }
