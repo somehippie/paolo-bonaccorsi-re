@@ -128,6 +128,8 @@ section h2 { margin-bottom: var(--space-6); text-wrap: balance; }
 .station { fill: var(--ink); stroke: var(--surface); stroke-width: 1.5; }
 .station-rail { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; }
 .summit { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.leader { fill: none; stroke: var(--ink-soft); stroke-width: 1; }
+.site { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
 .north line { stroke: var(--ink); stroke-width: 1.5; }
 .north path { fill: var(--ink); }
 
@@ -154,6 +156,7 @@ section h2 { margin-bottom: var(--space-6); text-wrap: balance; }
 .plat-label:hover { border-color: var(--ink); }
 .plat-label[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .plat-label.neighbor { border-style: dashed; border-color: var(--ink-soft); }
+.plat-label.site-label { font-weight: 400; }
 .plat-label.neighbor:hover { border-color: var(--ink); }
 .plat-label.neighbor[aria-pressed="true"] { border-style: solid; border-color: var(--accent); }
 .plat-label.two-line { white-space: normal; width: 9ch; text-align: center; }
