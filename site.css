@@ -96,7 +96,7 @@ section h2 { margin-bottom: var(--space-6); text-wrap: balance; }
 .towns-lede { color: var(--ink-soft); max-width: 62ch; margin-bottom: var(--space-8); }
 .towns-layout { display: grid; gap: var(--space-8); }
 @media (min-width: 860px) {
-  .towns-layout { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: start; }
+  .towns-layout { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr); align-items: start; }
 }
 
 .plat {
@@ -114,7 +114,6 @@ section h2 { margin-bottom: var(--space-6); text-wrap: balance; }
 .pond { stroke-width: 0.5; }
 .hills { fill: url(#hatch-hill); }
 .hill-mark { fill: none; stroke: var(--rule); stroke-width: 0.9; }
-.context { fill: none; stroke: var(--rule); stroke-width: 1; stroke-linejoin: round; }
 .district-line { fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linejoin: round; }
 .scalebar path { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 .contours path { fill: none; stroke: var(--rule); stroke-width: 1.2; }
@@ -157,6 +156,7 @@ section h2 { margin-bottom: var(--space-6); text-wrap: balance; }
 .plat-label[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .plat-label.neighbor { border-style: dashed; border-color: var(--ink-soft); }
 .plat-label.site-label { font-weight: 400; }
+.plat-label.anchor-right { transform: translate(-100%, -50%); }
 .plat-label.neighbor:hover { border-color: var(--ink); }
 .plat-label.neighbor[aria-pressed="true"] { border-style: solid; border-color: var(--accent); }
 .plat-label.two-line { white-space: normal; width: 9ch; text-align: center; }

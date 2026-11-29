@@ -164,7 +164,7 @@
 
       <div class="towns-layout">
         <div class="plat-wrap">
-          <div class="plat" role="group" aria-label="Map of Fremont, its five original towns, its neighbors Newark, Union City and Sunol, and the ghost town of Drawbridge, drawn to scale">
+          <div class="plat" role="group" aria-label="Map of Fremont, its five original towns, its neighbors Newark, Union City, Sunol, Hayward, Milpitas and Pleasanton, and the ghost town of Drawbridge, drawn to scale">
             <svg viewBox="0 0 480 424" aria-hidden="true" focusable="false">
               <!-- Neighbors (U.S. Census Bureau TIGER place boundaries) -->
               <g class="parcels neighbors">
@@ -173,7 +173,12 @@
                 <path class="parcel neighbor" data-town="sunol" d="M365-4 365 25 369 28 372 28 375 42 379 43 383 47 389 55 397 51 394 51 394 50 409 43 410 49 412 51 422 47 484 46 484 117 470 127 454 150 465 200 469 208 468 211 469 224 478 238 475 246 477 254 482 260 467 261 466 275 455 276 456 283 452 282 449 278 447 279 438 276 431 276 429 274 431 257 432 254 424 241 416 235 416 224 410 215 405 210 395 218 385 211 380 213 376 200 367 197 368 195 367 195 367 187 364 188 364 187 360 187 360 189 351 194 351 188 359 188 357 179 357 176 352 171 347 171 347 168 344 164 337 161 334 158 335 156 334 154 334 151 337 153 340 148 347 145 345 142 347 140 342 135 343 132 339 131 334 119 334 88 343 88 343 37 340 36 339 34 336 33 335 29 331 23 331 20 329 16 327 14 323 12 321 8 322 7 317 5 317 1 312-4Z"/>
               </g>
               <!-- Context cities, outline only -->
-              <path class="context" d="M-4-4 238-4 238 53 222 54 206 42 206 39 213 38 212 30 220 30 219 22 191 23 190 15 198 11 198 7 182 8 182 23 180 23 142-4 129 0 124-2 123 1 127 4 137 4 136 8 143 14 141 18 147 21 151 29 157 29 159 39 157 42 161 44 159 48 156 49 173 68 165 73 174 82 154 82 161 89 154 89 139 76 138 90 112 90 111 94 94 91 98 74 77 74 68 81 59 83 61 86 54 104 54 137 45 141 49 149 63 151 64 161 69 158 70 160 65 163 69 171 67 175 57 183 54 176 48 177 48 181 53 186 49 188 40 182 37 187 32 184 23 192 20 190 22 180 3 173-4 173ZM346 428 376 408 376 406 399 396 401 402 401 412 409 422 422 415 417 407 435 401 445 413 439 415 448 422 434 428 460 428 455 423 457 415 473 418 477 417 484 428ZM484-4 484 5 470-4 470 34 462 34 467 43 461 43 461 46 443 46 443 34 441 34 440 30 449 25 449 22 443 22 442 15 451 15 450 11 432 5 431 8 434 10 431 11 436 11 434 16 429 16 428 19 415 17 415 11 406-4 399 7 403 12 396 7 396 17 381 28 381 34 389 43 418 34 422 39 420 41 422 48 412 51 409 43 394 50 397 51 389 55 383 47 375 42 372 28 365 25 365-4Z"/>
+              <!-- Neighbors that run past the map edges -->
+              <g class="parcels neighbors">
+                <path class="parcel neighbor" data-town="hayward" d="M-4-4 238-4 238 53 222 54 206 42 206 39 213 38 212 30 220 30 219 22 191 23 190 15 198 11 198 7 182 8 182 23 180 23 142-4 129 0 124-2 123 1 127 4 137 4 136 8 143 14 141 18 147 21 151 29 157 29 159 39 157 42 161 44 159 48 156 49 173 68 165 73 174 82 154 82 161 89 154 89 139 76 138 90 112 90 111 94 94 91 98 74 77 74 68 81 59 83 61 86 54 104 54 137 45 141 49 149 63 151 64 161 69 158 70 160 65 163 69 171 67 175 57 183 54 176 48 177 48 181 53 186 49 188 40 182 37 187 32 184 23 192 20 190 22 180 3 173-4 173Z"/>
+                <path class="parcel neighbor" data-town="milpitas" d="M346 428 376 408 376 406 399 396 401 402 401 412 409 422 422 415 417 407 435 401 445 413 439 415 448 422 434 428 460 428 455 423 457 415 473 418 477 417 484 428Z"/>
+                <path class="parcel neighbor" data-town="pleasanton" d="M484-4 484 5 470-4 470 34 462 34 467 43 461 43 461 46 443 46 443 34 441 34 440 30 449 25 449 22 443 22 442 15 451 15 450 11 432 5 431 8 434 10 431 11 436 11 434 16 429 16 428 19 415 17 415 11 406-4 399 7 403 12 396 7 396 17 381 28 381 34 389 43 418 34 422 39 420 41 422 48 412 51 409 43 394 50 397 51 389 55 383 47 375 42 372 28 365 25 365-4Z"/>
+              </g>
               <!-- Fremont's hill planning areas -->
               <path class="hills" d="M376 200 380 213 385 211 395 219 405 210 410 215 416 226 416 235 424 241 433 254 431 257 428 292 428 304 432 309 436 321 442 341 440 346 444 358 448 364 429 386 426 387 420 385 414 388 411 393 404 393 399 395 395 393 399 393 397 390 395 391 394 388 392 389 389 386 388 387 389 388 387 388 386 388 385 386 382 388 380 386 378 381 379 380 376 376 371 357 373 359 377 357 376 355 376 351 374 350 374 352 373 351 373 353 374 352 375 355 372 354 371 351 373 351 373 349 371 349 369 348 369 350 367 350 366 347 362 342 363 341 365 344 369 346 370 344 370 343 371 344 372 341 373 344 375 344 375 341 376 343 375 345 378 346 380 347 378 352 376 350 376 351 377 355 379 355 380 353 384 353 385 355 387 355 387 354 393 353 392 355 394 356 397 359 398 362 400 365 402 366 403 365 402 362 399 359 398 353 395 353 396 351 393 348 388 347 388 345 389 344 389 342 386 339 387 337 386 337 384 338 381 332 384 326 381 324 383 321 380 319 381 319 380 318 381 316 384 314 382 316 383 319 385 317 387 320 388 319 387 317 388 317 389 315 392 317 392 316 392 314 390 312 391 310 393 307 391 306 390 301 388 300 391 296 389 294 390 291 389 291 388 292 383 292 379 291 379 289 376 288 376 284 375 282 380 279 378 279 379 277 380 277 379 275 379 273 378 273 374 275 373 274 372 278 371 278 371 275 373 273 375 272 377 269 375 266 374 263 375 264 375 263 373 261 374 259 374 255 375 256 374 254 376 253 373 253 373 250 372 248 368 247 370 247 372 245 370 245 368 242 365 242 365 239 362 238 360 234 358 236 356 235 356 232 354 231 354 229 359 222 360 222 359 220 359 215 363 211 365 206 366 205 364 204 367 197 376 200ZM326 107 325 111 327 118 331 119 335 117 335 121 339 131 343 132 342 135 347 140 345 142 347 145 341 148 337 153 334 151 334 154 335 156 335 158 337 161 344 164 347 168 347 171 351 171 357 176 357 179 359 188 351 188 351 194 360 189 360 187 364 187 364 188 367 187 366 197 364 195 361 197 359 194 358 194 359 203 360 202 362 204 361 205 361 207 358 214 358 221 350 229 349 229 349 227 347 226 347 224 345 225 344 220 340 221 339 218 335 216 334 213 331 211 329 208 330 205 327 205 320 201 318 199 318 197 316 196 314 191 311 191 308 189 308 187 305 186 305 182 298 180 298 176 295 179 291 176 290 171 291 169 295 168 291 166 289 163 288 154 283 146 288 140 288 135 289 132 288 131 284 132 281 137 283 131 291 126 304 122 305 120 303 116 305 115 305 113 302 112 302 110 300 113 299 113 299 115 298 114 297 116 296 116 300 110 302 108 306 106 314 107 322 104 325 104 326 107ZM291 124 280 130 277 135 278 142 275 145 270 147 267 150 264 147 261 149 258 147 255 142 254 142 255 146 254 148 248 148 245 144 244 145 241 144 232 137 228 139 222 133 220 130 221 129 218 126 216 123 254 87 291 124Z"/>
               <!-- San Francisco Bay, salt ponds and lakes (OpenStreetMap) -->
@@ -215,6 +220,9 @@
                 <path class="parcel-edge" data-town="newark" pathLength="1" d="M92 283 110 277 109 273 97 271 103 248 98 236 124 210 138 199 148 184 166 204 190 242 219 262 239 274 227 293 221 315 232 328 230 328 229 327 224 328 219 339 212 336 209 337 208 336 200 339 199 341 201 348 194 365 193 365 183 358 177 358 174 363 173 371 170 372 165 363 165 353 166 351 164 348 161 348 156 341 153 341 150 339 145 339 128 333 128 330 116 327 116 325 120 316 122 306 121 302 120 303 119 293 110 292 110 294 104 296 98 284 94 286 92 283Z"/>
                 <path class="parcel-edge" data-town="union-city" pathLength="1" d="M45 141 54 137 54 123 53 120 54 120 53 118 55 117 54 104 60 88 61 86 59 83 64 83 68 81 74 78 77 74 98 74 94 91 111 94 112 90 138 90 139 76 142 77 154 89 161 89 154 82 174 82 165 73 173 68 163 57 182 38 176 31 181 29 184 26 222 54 238 53 238 22 249 20 284 20 284 38 294 38 294 28 300 28 303 31 303 37 306 35 309 40 311 40 313 51 312 51 312 54 317 53 316 56 316 60 314 63 314 64 316 67 320 67 321 69 321 75 314 79 314 85 304 85 304 105 300 107 292 120 291 124 254 87 205 132 201 149 196 145 193 145 188 154 188 156 186 158 184 158 184 159 174 153 159 136 155 132 149 130 141 129 133 133 127 139 116 119 109 121 102 132 106 135 105 137 110 161 95 182 90 185 75 189 52 187 53 186 48 181 48 177 54 176 56 178 56 182 59 182 67 175 69 171 65 163 70 160 69 158 64 161 63 151 57 151 54 149 49 149 45 141Z"/>
                 <path class="parcel-edge" data-town="sunol" pathLength="1" d="M365-4 365 25 369 28 372 28 375 42 379 43 383 47 389 55 397 51 394 51 394 50 409 43 410 49 412 51 422 47 484 46 484 117 470 127 454 150 465 200 469 208 468 211 469 224 478 238 475 246 477 254 482 260 467 261 466 275 455 276 456 283 452 282 449 278 447 279 438 276 431 276 429 274 431 257 432 254 424 241 416 235 416 224 410 215 405 210 395 218 385 211 380 213 376 200 367 197 368 195 367 195 367 187 364 188 364 187 360 187 360 189 351 194 351 188 359 188 357 179 357 176 352 171 347 171 347 168 344 164 337 161 334 158 335 156 334 154 334 151 337 153 340 148 347 145 345 142 347 140 342 135 343 132 339 131 334 119 334 88 343 88 343 37 340 36 339 34 336 33 335 29 331 23 331 20 329 16 327 14 323 12 321 8 322 7 317 5 317 1 312-4Z"/>
+                <path class="parcel-edge" data-town="hayward" pathLength="1" d="M-4-4 238-4 238 53 222 54 206 42 206 39 213 38 212 30 220 30 219 22 191 23 190 15 198 11 198 7 182 8 182 23 180 23 142-4 129 0 124-2 123 1 127 4 137 4 136 8 143 14 141 18 147 21 151 29 157 29 159 39 157 42 161 44 159 48 156 49 173 68 165 73 174 82 154 82 161 89 154 89 139 76 138 90 112 90 111 94 94 91 98 74 77 74 68 81 59 83 61 86 54 104 54 137 45 141 49 149 63 151 64 161 69 158 70 160 65 163 69 171 67 175 57 183 54 176 48 177 48 181 53 186 49 188 40 182 37 187 32 184 23 192 20 190 22 180 3 173-4 173Z"/>
+                <path class="parcel-edge" data-town="milpitas" pathLength="1" d="M346 428 376 408 376 406 399 396 401 402 401 412 409 422 422 415 417 407 435 401 445 413 439 415 448 422 434 428 460 428 455 423 457 415 473 418 477 417 484 428Z"/>
+                <path class="parcel-edge" data-town="pleasanton" pathLength="1" d="M484-4 484 5 470-4 470 34 462 34 467 43 461 43 461 46 443 46 443 34 441 34 440 30 449 25 449 22 443 22 442 15 451 15 450 11 432 5 431 8 434 10 431 11 436 11 434 16 429 16 428 19 415 17 415 11 406-4 399 7 403 12 396 7 396 17 381 28 381 34 389 43 418 34 422 39 420 41 422 48 412 51 409 43 394 50 397 51 389 55 383 47 375 42 372 28 365 25 365-4Z"/>
                 <path class="parcel-edge" data-town="drawbridge" pathLength="1" d="M261.6 391 A10 10 0 1 1 261.6 411 A10 10 0 1 1 261.6 391 Z"/>
               </g>
               <path class="summit" d="M428 287 L435 299 L421 299 Z"/>
@@ -235,13 +243,13 @@
             <button type="button" class="plat-label neighbor" aria-controls="town-cards" data-town="union-city" aria-pressed="false" style="--x:26.7%;--y:17.0%">Union City</button>
             <button type="button" class="plat-label neighbor" aria-controls="town-cards" data-town="newark" aria-pressed="false" style="--x:32.5%;--y:71.7%">Newark</button>
             <button type="button" class="plat-label neighbor" aria-controls="town-cards" data-town="sunol" aria-pressed="false" style="--x:88.3%;--y:27.4%">Sunol</button>
+            <button type="button" class="plat-label neighbor" aria-controls="town-cards" data-town="hayward" aria-pressed="false" style="--x:12.9%;--y:5.2%">Hayward</button>
+            <button type="button" class="plat-label neighbor anchor-right" aria-controls="town-cards" data-town="pleasanton" aria-pressed="false" style="--x:99.2%;--y:4.7%">Pleasanton</button>
+            <button type="button" class="plat-label neighbor anchor-right" aria-controls="town-cards" data-town="milpitas" aria-pressed="false" style="--x:99.2%;--y:95.5%">Milpitas</button>
             <button type="button" class="plat-label site-label" aria-controls="town-cards" data-town="drawbridge" aria-pressed="false" style="--x:39.6%;--y:89.2%">Drawbridge</button>
-            <button type="button" class="plat-label" aria-controls="town-cards" data-town="warm-springs" aria-pressed="false" style="--x:80.0%;--y:87.7%">Warm Springs</button>
+            <button type="button" class="plat-label" aria-controls="town-cards" data-town="warm-springs" aria-pressed="false" style="--x:80.0%;--y:85.8%">Warm Springs</button>
 
             <span class="plat-note rotated water-label" style="--x:2.9%;--y:70.8%">San Francisco Bay</span>
-            <span class="plat-note adjoiner" style="--x:12.5%;--y:5.2%">Hayward</span>
-            <span class="plat-note anchor-right adjoiner" style="--x:99.2%;--y:3.8%">Pleasanton</span>
-            <span class="plat-note adjoiner" style="--x:91.2%;--y:97.6%">Milpitas</span>
             <span class="plat-note minor" style="--x:13.3%;--y:48.1%">Coyote Hills</span>
             <span class="plat-note minor historic" style="--x:14.6%;--y:26.4%">Alvarado</span>
             <span class="plat-note minor historic" style="--x:40.8%;--y:23.6%">Decoto</span>
@@ -267,7 +275,7 @@
             <div><dt><svg viewBox="0 0 28 10" aria-hidden="true"><path class="summit" d="M14 1 L19 9 L9 9 Z"/></svg></dt><dd>Mission Peak</dd></div>
             <div><dt><svg viewBox="0 0 28 10" aria-hidden="true"><path class="site" d="M14 0.5 L18.5 5 L14 9.5 L9.5 5 Z"/></svg></dt><dd>Ghost town</dd></div>
           </dl>
-          <p class="re-small plat-caption">Drawn to scale, north up. Shaded areas are the City of Fremont&rsquo;s community plan areas that carry the old town names; the original towns never had surveyed edges. Alvarado and Decoto are the two towns that became Union City; the diamond marks the ghost town of Drawbridge. Boundaries: U.S. Census Bureau TIGER and City of Fremont GIS. Water, roads and rail: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+          <p class="re-small plat-caption">Drawn to scale, north up. Shaded areas are the City of Fremont&rsquo;s community plan areas that carry the old town names; the original towns never had surveyed edges. Alvarado and Decoto are the two towns that became Union City; the diamond marks the ghost town of Drawbridge. Hayward, Milpitas and Pleasanton continue past the map&rsquo;s edges. Boundaries: U.S. Census Bureau TIGER and City of Fremont GIS. Water, roads and rail: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
         </div>
 
         <div class="town-cards" id="town-cards">
@@ -393,6 +401,46 @@
               <div><dt>Today</dt><dd>About <span class="re-figure">922</span> residents (2020 Census); Sunol Regional Wilderness is nearby</dd></div>
             </dl>
             <p class="sources">Sources: <a href="https://en.wikipedia.org/wiki/Sunol,_California">Sunol, California</a>, <a href="https://en.wikipedia.org/wiki/Antonio_Su%C3%B1ol">Antonio Su&ntilde;ol</a> and <a href="https://en.wikipedia.org/wiki/Sunol_Water_Temple">Sunol Water Temple</a> (Wikipedia); <a href="https://sfpuc.gov/learning/come-visit/sunol-water-temple">Sunol Water Temple</a> (SFPUC)</p>
+          </article>
+          <article class="town-card" data-town="hayward" id="town-hayward" aria-labelledby="t-hayward">
+            <h4 id="t-hayward" class="re-h3">Hayward</h4>
+            <p>North of Union City, between the bay and the hills. Most of the city lies past the map&rsquo;s top edge.</p>
+            <dl class="facts">
+              <div><dt>Incorporated</dt><dd><span class="re-figure">March 11, 1876</span>, as &ldquo;Haywards&rdquo;</dd></div>
+              <div><dt>Name</dt><dd>Most historians credit William Dutton Hayward, who opened a hotel here in <span class="re-figure">1852</span>. The spelling moved from Hayward&rsquo;s to Haywards to Hayward. Federal place-name records credit Alvinza Hayward, a Gold Rush millionaire, instead</dd></div>
+              <div><dt>Rancho era</dt><dd>The land became Rancho San Lorenzo, granted to Guillermo Castro in <span class="re-figure">1841</span>. His house stood on what is now Mission Boulevard</dd></div>
+              <div><dt>Earthquake</dt><dd>The <span class="re-figure">1868</span> Hayward Fault earthquake, the same one that shattered the Mission San Jose church, ran directly under Castro&rsquo;s house and destroyed most of the town. Hayward&rsquo;s <span class="re-figure">1930</span> City Hall went up on that spot</dd></div>
+              <div><dt>Growth</dt><dd>The Hunt Brothers cannery ran from <span class="re-figure">1895</span> to <span class="re-figure">1981</span>, the San Mateo&ndash;Hayward Bridge opened in <span class="re-figure">1929</span>, and Cal State Hayward, now Cal State East Bay, opened in the hills in <span class="re-figure">1957</span></dd></div>
+              <div><dt>Today</dt><dd><span class="re-figure">162,954</span> residents (2020 Census) on <span class="re-figure">45.8</span> square miles. The city motto is &ldquo;Heart of the Bay&rdquo;</dd></div>
+            </dl>
+            <p class="sources">Source: <a href="https://en.wikipedia.org/wiki/Hayward,_California">Hayward, California</a> (Wikipedia)</p>
+          </article>
+          <article class="town-card" data-town="milpitas" id="town-milpitas" aria-labelledby="t-milpitas">
+            <h4 id="t-milpitas" class="re-h3">Milpitas</h4>
+            <p>Fremont&rsquo;s neighbor to the south, across the Santa Clara County line.</p>
+            <dl class="facts">
+              <div><dt>Incorporated</dt><dd><span class="re-figure">January 26, 1954</span></dd></div>
+              <div><dt>Name</dt><dd>Spanish for &ldquo;little cornfields,&rdquo; from the Nahuatl <i>milpa</i>. Local legend says that in <span class="re-figure">1857</span> Joseph Weller pushed for Milpitas over &ldquo;Penitencia&rdquo; for the post office, so mail wouldn&rsquo;t be confused with the penitentiary</dd></div>
+              <div><dt>Rancho era</dt><dd>The Tamien, an Ohlone group, lived here first. Rancho Milpitas, <span class="re-figure">4,458</span> acres, was granted to Jos&eacute; Mar&iacute;a Alviso in <span class="re-figure">1835</span>; the city bought the Alviso Adobe in <span class="re-figure">1995</span></dd></div>
+              <div><dt>Ford plant</dt><dd>Construction of Ford&rsquo;s assembly plant began in <span class="re-figure">1955</span>, and homes and shops followed. The plant closed in <span class="re-figure">1984</span></dd></div>
+              <div><dt>Great Mall</dt><dd>Opened in <span class="re-figure">1994</span> on the old Ford site; by land area, the largest enclosed mall in the Bay Area</dd></div>
+              <div><dt>Today</dt><dd><span class="re-figure">80,273</span> residents (2020 Census) on <span class="re-figure">13.5</span> square miles</dd></div>
+            </dl>
+            <p class="sources">Source: <a href="https://en.wikipedia.org/wiki/Milpitas,_California">Milpitas, California</a> (Wikipedia)</p>
+          </article>
+          <article class="town-card" data-town="pleasanton" id="town-pleasanton" aria-labelledby="t-pleasanton">
+            <h4 id="t-pleasanton" class="re-h3">Pleasanton</h4>
+            <p>Northeast past Sunol, in the Amador Valley. Most of the city lies past the map&rsquo;s edge.</p>
+            <dl class="facts">
+              <div><dt>Incorporated</dt><dd><span class="re-figure">June 18, 1894</span></dd></div>
+              <div><dt>Name</dt><dd>John W. Kottinger named it in the <span class="re-figure">1860s</span> for his friend, Union cavalry general Alfred Pleasonton. A clerk&rsquo;s typo in Washington apparently gave the town its spelling</dd></div>
+              <div><dt>Alisal</dt><dd>The earlier settlement grew around Francisco Solano Alviso&rsquo;s <span class="re-figure">1844</span> adobe, El Alisal, now the center of Alviso Adobe Community Park</dd></div>
+              <div><dt>Rancho era</dt><dd>Chochenyo-speaking Ohlone lived in the valley. The town sits on Rancho Valle de San Jos&eacute;, granted in <span class="re-figure">1839</span> to the Bernal family and their brothers-in-law Antonio Su&ntilde;ol and Antonio Mar&iacute;a Pico, and on Rancho Santa Rita</dd></div>
+              <div><dt>Racetrack</dt><dd>The fairgrounds track, built in <span class="re-figure">1858</span>, is billed as the oldest one-mile horse racing track in the country. The Alameda County Fair has been held there since <span class="re-figure">1912</span></dd></div>
+              <div><dt>Hearst estate</dt><dd>Phoebe Hearst&rsquo;s Hacienda del Pozo de Verona, built in <span class="re-figure">1898</span> and later remodeled by Julia Morgan, burned in <span class="re-figure">1969</span></dd></div>
+              <div><dt>Today</dt><dd><span class="re-figure">79,871</span> residents (2020 Census) on <span class="re-figure">24.1</span> square miles</dd></div>
+            </dl>
+            <p class="sources">Source: <a href="https://en.wikipedia.org/wiki/Pleasanton,_California">Pleasanton, California</a> (Wikipedia)</p>
           </article>
           <article class="town-card" data-town="drawbridge" id="town-drawbridge" aria-labelledby="t-drawbridge">
             <h4 id="t-drawbridge" class="re-h3">Drawbridge</h4>
