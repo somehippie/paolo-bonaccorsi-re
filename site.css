@@ -73,7 +73,7 @@ nav.top a:hover { color: var(--accent-ink); text-decoration: underline; }
 .hero-photo figcaption { margin-top: var(--space-2); color: var(--ink-faint); }
 @media (min-width: 720px) { .hero-photo { margin-top: var(--space-12); } .hero-frame { aspect-ratio: 21 / 9; } }
 @media (min-width: 960px) {
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-12); align-items: center; }
+  .hero:has(> .hero-photo) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-12); align-items: center; }
   .hero-photo { margin: 0; }
   .hero-frame { aspect-ratio: 5 / 4; }
 }
