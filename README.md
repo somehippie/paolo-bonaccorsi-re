@@ -97,7 +97,7 @@ The one-page site didn't point to one core service, and most visitors skim. v3 l
 | `fremont/` | The town map with its history, and the market snapshot |
 | `404.html` | The not-found page with the navigation and links to the four pages |
 
-The recent-work card on the homepage and the Selling page carries Paolo's own photo of the 6035 Outlook Ave dining room (`outlook-dining.jpg`, with a 640px copy). The room keeps the colored lighting it had; the garden seen through the back door is brightened in natural colors, and a power cord at the fridge's top corner is retouched out. No location data is in the files.
+The recent-work card on the homepage and the Selling page carries Paolo's own photo of the 6035 Outlook Ave dining room (`outlook-dining.jpg`, with a 640px copy). The room keeps the colored lighting it had; the garden seen through the back door is brightened in natural colors, and the power cord on the floor by the fridge and a paper sign on the window are retouched out. No location data is in the files.
 
 Every inner page ends with the same offer. Old links keep working: a `#numbers?...` link opens the matching calculator page, and `#area`, `#services`, `#process`, `#work`, `#saved` and `#town-...` on the homepage forward to where those sections live now. A calculator link the visitor ran can ride along in the email from the homepage.
 
