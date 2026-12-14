@@ -99,6 +99,8 @@ The one-page site didn't point to one core service, and most visitors skim. v3 l
 
 The recent-work card on the homepage and the Selling page carries Paolo's own photo of the 6035 Outlook Ave dining room (`outlook-dining.jpg`, with a 640px copy). The room keeps the colored lighting it had; the garden seen through the back door is brightened in natural colors, and the power cord on the floor by the fridge and a paper sign on the window are retouched out. No location data is in the files.
 
+Because objects were removed, the caption says the photo is digitally altered, names the light edits, and links the unaltered photo (`outlook-dining-unaltered.jpg`). Only the edited photo shows on the page; visitors open the original by clicking. California Business and Professions Code section 10140.8 (AB 723, in effect since January 1, 2026) requires this for edited images in real estate advertising. Any photo with objects added, removed or changed needs the same note beside it and a link to the original; changes to lighting, color, white balance, exposure, cropping or straightening alone do not.
+
 Every inner page ends with the same offer. Old links keep working: a `#numbers?...` link opens the matching calculator page, and `#area`, `#services`, `#process`, `#work`, `#saved` and `#town-...` on the homepage forward to where those sections live now. A calculator link the visitor ran can ride along in the email from the homepage.
 
 ### Promotion
