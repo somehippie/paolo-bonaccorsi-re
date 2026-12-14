@@ -75,6 +75,58 @@ Every text colour is checked against its background and meets WCAG AA at
 minimum in both themes. Keyboard focus shows a solid 2px sky-blue outline.
 The page has no scroll animations, so there is no motion to reduce.
 
+## v3 preview: one offer up front, tools one click deeper
+
+**Preview:** https://somehippie.github.io/paolo-bonaccorsi-re/v3/ (noindex). The root files stay the live site until v3 is promoted.
+
+The one-page site didn't point to one core service, and most visitors skim. v3 leads with one offer, a free move plan (one conversation; the visitor leaves with their numbers, their options and their next three steps, in writing), and moves the tools onto their own pages. The calculators, steps, map, snapshot and recent work are the live site's own blocks, carried over with their headings fitted to the new pages and the rates refreshed to December 10.
+
+| Page | What's on it |
+|---|---|
+| `v3/index.html` | The offer and one button, how the free plan works in three steps, four doors to the pages below, who you'll work with beside the recent sale, and the email composer |
+| `v3/buy/` | Monthly cost calculator (30-year, 15-year, 7-year ARM) with save and compare, the buyer steps and checklist, what I do for buyers |
+| `v3/sell/` | Net proceeds calculator, the seller steps and checklist, what I do for sellers beside the recent sale |
+| `v3/options/` | Down-payment programs, the 7-year ARM, co-buying, ADUs and 2 to 4 units, and the tax rules for sellers; each card dated and sourced |
+| `v3/fremont/` | The town map with its history, and the market snapshot |
+| `v3/404.html` | The not-found page with the new navigation; it only takes effect once promoted |
+
+The recent-work card on the homepage and the Selling page carries Paolo's own photo of the 6035 Outlook Ave dining room (`outlook-dining.jpg`, with a 640px copy). The room keeps the colored lighting it had; only the garden seen through the back door is brightened, in natural colors. No location data is in the files.
+
+Every inner page ends with the same offer. Old links keep working: a `#numbers?...` link opens the matching calculator page, and `#area`, `#services`, `#process`, `#work`, `#saved` and `#town-...` on the homepage forward to where those sections live now. A calculator link the visitor ran can ride along in the email from the homepage.
+
+### Promote v3 to the site root
+
+```
+python v3/promote.py
+```
+
+It writes the pages to the root with their paths moved up a level, drops the noindex lines, and replaces `site.css`, `site.js` and `404.html`. It refuses to run if the root `index.html` changed after v3 was built; carry that change into the matching v3 page first, then rerun with `--force`. Afterwards check every page at 390px and 1280px in light and dark, delete `v3/` and the leftover `v2/`, and update the Stack and Structure sections above (five pages instead of one).
+
+### Refresh list once v3 is live
+
+| What | Where it lives | Source | When |
+|---|---|---|---|
+| County and Bay Area medians, county sales change, California days to sell | `.snapshot` in `fremont/index.html`, and its "Prices:" line | C.A.R. monthly Home Sales and Price Report | Monthly, after C.A.R. publishes (mid-month) |
+| 30- and 15-year rates | `.snapshot` in `fremont/index.html`; the rate field and its help text in `buy/index.html`; `RATES` and `RATE_SRC` in `site.js`; the 7-year ARM card in `options/index.html` | Freddie Mac Primary Mortgage Market Survey | With the monthly refresh |
+| 7-year ARM (7/6) rate | `.snapshot`; `RATES.arm7` and `RATE_SRC.arm7` in `site.js`; the 7-year ARM card and the `rate=` in its "Try it" link in `options/index.html` | Mortgage Research Center averages, reported by Fortune | With the monthly refresh |
+| Example price | `b-price` and `s-price` values and help text in `buy/` and `sell/` | The C.A.R. county median | With the monthly refresh |
+| Property tax default | `b-tax` value and help text in `buy/index.html` | Alameda County, tax rate area 12-013 | Each July |
+| Options facts | `options/index.html`: the "as of" date in the intro, each card's Status row and its sources | CalHFA, AC Boost, City of Fremont, Fannie Mae, IRS, Board of Equalization | Quarterly, and whenever a program opens or closes (Dream For All, AC Boost) |
+
+### How v3 was built
+
+Designed and built by Claude Opus 5.5 (Anthropic) in a Cowork session on December 13, 2026, from Paolo's brief (one core service up front, tools deeper, for visitors who skim) and a research pass: Nielsen Norman Group's F-pattern and scrolling studies, NAR's 2026 Profile of Home Buyers and Sellers, agent-site conversion guidance, and the program and tax sources cited on the Options page.
+
+| Measured locally in Chromium at 390px | Live homepage | v3 homepage |
+|---|---|---|
+| Page height | 13,298 px | 5,919 px |
+| DOM elements | 1,275 | 208 |
+| HTML, page CSS and JS, gzipped | 40.8 KB | 20.4 KB |
+| Requests, excluding font files | 7 | 7 |
+| Cumulative layout shift | 0 | 0 |
+| Colour pairs below WCAG AA, light and dark | 0 | 0 on all six pages |
+| Console errors | 0 | 0 on all six pages |
+
 ## v2 preview
 
 **Promoted to the homepage on Nov 27, 2026.** The root files (`index.html`, `site.css`, `site.js`, `og.png`, `404.html`) are now the live site. `v2/` is a leftover noindex copy at https://somehippie.github.io/paolo-bonaccorsi-re/v2/ and can be deleted; edit the root files from here on.
