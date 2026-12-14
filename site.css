@@ -1,5 +1,5 @@
 /*
-  Real estate site, v2 page layout.
+  Real estate site, v3 page layout: a short homepage built around one offer, plus deeper pages.
   Reads only the design system's roles (--paper, --surface, --surface-2, --ink, --ink-soft,
   --ink-faint, --rule, --accent, --accent-ink, --on-accent) and its space and radius tokens.
   Sizes come from the type classes (44, 28, 22, 18, 17, 14) and the components (15, 16, 13).
@@ -45,13 +45,16 @@ img { max-width: 100%; }
   padding-block: var(--space-4); display: flex; justify-content: space-between; align-items: center;
   flex-wrap: wrap; gap: var(--space-3) var(--space-6);
 }
-.lockup { display: flex; align-items: center; gap: var(--space-3); }
+.lockup { display: flex; align-items: center; gap: var(--space-3); color: inherit; text-decoration: none; }
+.lockup > span { display: flex; flex-direction: column; }
+a.lockup:hover .agent { text-decoration: underline; }
 .lockup img { width: 32px; height: 32px; flex: none; border-radius: var(--radius-sm); }
 .lockup .agent { font-weight: 600; color: var(--ink); }
 .lockup .broker { color: var(--ink-soft); }
 nav.top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-6); }
 nav.top a { color: var(--ink); text-decoration: none; }
 nav.top a:hover { color: var(--accent-ink); text-decoration: underline; }
+nav.top a[aria-current="page"] { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: var(--space-1); }
 .theme-toggle {
   font-family: inherit; color: var(--ink-soft); background: none; border: 1px solid var(--ink-faint); border-radius: var(--radius-sm);
   padding: var(--space-1) var(--space-3); cursor: pointer; min-height: 32px;
@@ -73,7 +76,7 @@ nav.top a:hover { color: var(--accent-ink); text-decoration: underline; }
 .hero-photo figcaption { margin-top: var(--space-2); color: var(--ink-faint); }
 @media (min-width: 720px) { .hero-photo { margin-top: var(--space-12); } .hero-frame { aspect-ratio: 21 / 9; } }
 @media (min-width: 960px) {
-  .hero:has(> .hero-photo) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-12); align-items: center; }
+  .hero-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-12); align-items: center; }
   .hero-photo { margin: 0; }
   .hero-frame { aspect-ratio: 5 / 4; }
 }
@@ -320,7 +323,7 @@ textarea:hover { border-color: var(--ink); }
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   border: 1.5px solid var(--ink); border-radius: var(--radius-0); background: var(--surface);
 }
-.records > div { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--ink); border-right: 1px solid var(--ink); display: grid; gap: var(--space-1); margin: 0 -1px -1px 0; }
+.records > div { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--ink); border-right: 1px solid var(--ink); display: grid; gap: var(--space-1); align-content: start; margin: 0 -1px -1px 0; }
 .records dt { font-size: 14px; line-height: 1.5; color: var(--ink-faint); }
 .records .v { color: var(--ink); }
 .records .d { font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
@@ -390,9 +393,14 @@ footer > p { max-width: 70ch; }
     --re-ink: #17191b; --re-ink-soft: #464c51; --re-ink-faint: #545b61; --re-rule: #b9bebd;
     --re-accent: #385880; --re-accent-ink: #2f496a; --re-on-accent: #f2f3f1;
   }
-  .skip, nav.top, .cta-row, .paths, .actions, .status, .tabs, .composer, .checklist-bar button, .plat-label:not([aria-pressed="true"]) { display: none !important; }
-  section, .hero { padding-block: var(--space-6); break-inside: avoid-page; }
-  .calc-out, .step, .town-card, .records { break-inside: avoid; }
+  .skip, nav.top, .cta-row, .paths, .actions, .status, .tabs, .composer, .checklist-bar button, .plat-label:not([aria-pressed="true"]),
+  .jump, .mini-total { display: none !important; }
+  /* sections may break across pages (a calculator is taller than a page); the pieces inside may not */
+  section, .hero { padding-block: var(--space-6); }
+  h2, h3 { break-after: avoid; }
+  .calc-out, .step, .town-card, .records, .field, .opt, .door, .work-card, .service, .cta-panel, .titleblock { break-inside: avoid; }
+  /* backgrounds don't print by default, so the chosen option is outlined instead of filled */
+  .seg-options input:checked + span { background: none; color: var(--ink); outline: 1.5px solid var(--ink); outline-offset: -1.5px; }
   a[href^="http"]::after { content: none; }
   body[data-print] main > section, body[data-print] .saved, body[data-print] .snapshot { display: none !important; }
   body[data-print="buy"] #numbers, body[data-print="sell"] #numbers, body[data-print="steps"] #process { display: block !important; }
@@ -417,3 +425,106 @@ footer > p { max-width: 70ch; }
 .work-card .records { grid-template-columns: 1fr; }
 .work-card .records .d .re-figure { font-size: inherit; }
 @media (min-width: 860px) { .work-card .records { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+
+/* ================= v3: homepage and deeper pages ================= */
+
+/* home: the three steps of the free plan sit side by side on wide screens */
+@media (min-width: 860px) {
+  .plan-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+  .plan-steps .step { padding: var(--space-6); align-content: start; }
+  .plan-steps .step::before { position: static; margin-bottom: var(--space-1); }
+}
+
+/* home: four doors into the deeper pages; each whole card is the link */
+.doors { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+@media (min-width: 720px) { .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.door {
+  position: relative; display: grid; gap: var(--space-2); align-content: start;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-md); padding: var(--space-6);
+}
+.door:hover { border-color: var(--ink-faint); }
+.door:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.door h3 a { color: var(--ink); text-decoration: none; }
+.door h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-md); }
+.door h3 a:focus-visible { outline: none; }
+.door:hover h3 a { text-decoration: underline; color: var(--accent-ink); }
+.door p { color: var(--ink-soft); }
+.door .door-tools { font-size: 14px; line-height: 1.5; color: var(--ink-faint); }
+
+/* home: who you'll work with, then the recent work across the full width */
+.about-copy p { color: var(--ink-soft); max-width: 62ch; }
+.about-copy p + p { margin-top: var(--space-4); }
+.about-copy .re-figure { white-space: nowrap; }
+.about-copy + .work-card { margin-top: var(--space-8); }
+
+/* recent work with Paolo's photo: photo beside the summary on wide screens, the records across the foot */
+.work-card.has-photo { max-width: none; }
+.work-photo { margin: 0; }
+.work-frame { aspect-ratio: 3 / 2; border-radius: var(--radius-md); border: 1px solid var(--rule); background: var(--surface-2); overflow: hidden; }
+.work-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.work-photo figcaption { margin-top: var(--space-2); color: var(--ink-faint); }
+.work-head { display: grid; gap: var(--space-4); align-content: start; }
+.work-head > p { color: var(--ink-soft); max-width: 62ch; }
+@media (min-width: 720px) { .work-card.has-photo .records { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 860px) {
+  .work-card.has-photo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-6); align-items: start; }
+  .work-card.has-photo .records { grid-column: 1 / -1; }
+}
+
+/* inner pages: title, one-line promise, and links down the page */
+.page-intro { padding-block: var(--space-12) var(--space-8); }
+@media (min-width: 720px) { .page-intro { padding-block: var(--space-16) var(--space-12); } }
+.page-intro h1 { max-width: 20ch; margin-bottom: var(--space-4); text-wrap: balance; }
+.page-intro .lede { color: var(--ink-soft); max-width: 56ch; }
+.jump { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-6); }
+.jump-label { color: var(--ink-faint); margin-right: var(--space-1); }
+.jump a {
+  color: var(--ink); text-decoration: none; font-weight: 600;
+  border: 1px solid var(--ink-faint); border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-3); min-height: 32px; display: inline-flex; align-items: center;
+}
+.jump a:hover { border-color: var(--ink); text-decoration: underline; }
+
+.see-also { margin-top: var(--space-6); color: var(--ink-soft); max-width: 62ch; }
+.help-stack { display: grid; gap: var(--space-4); }
+.help-stack .service p { max-width: 62ch; }
+
+/* every inner page ends with the same offer */
+.cta-panel {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-md);
+  padding: var(--space-8) var(--space-6); display: grid; gap: var(--space-4); justify-items: start;
+}
+.cta-panel h2 { margin-bottom: 0; }
+.cta-panel p { color: var(--ink-soft); max-width: 56ch; }
+
+/* Fremont page: the map and the market each open their own section */
+#area > .towns, #market > .snapshot { margin-top: 0; }
+/* a record left alone on the last row spans it, so the grid shows no empty cell */
+.snapshot .records > div:last-child:nth-child(odd) { grid-column: span 2; }
+@media (min-width: 860px) {
+  .snapshot .records > div:last-child:nth-child(odd) { grid-column: auto; }
+  .snapshot .records > div:last-child:nth-child(3n+1) { grid-column: span 3; }
+  .snapshot .records > div:last-child:nth-child(3n+2) { grid-column: span 2; }
+}
+
+/* options: cards with the same fact rows as the town cards */
+.page-intro .intro-note { margin-top: var(--space-4); }
+.opt-grid { display: grid; gap: var(--space-4); align-items: start; }
+@media (min-width: 860px) {
+  .opt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* a card left alone on its row takes the full width: summary on the left, facts on the right */
+  .opt-grid > .opt:last-child:nth-child(odd) {
+    grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr;
+    column-gap: var(--space-8); align-items: start;
+  }
+  .opt-grid > .opt:last-child:nth-child(odd) > * { grid-column: 1; }
+  .opt-grid > .opt:last-child:nth-child(odd) > .facts { grid-column: 2; grid-row: 1 / -1; }
+}
+.opt {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-md);
+  padding: var(--space-6); display: grid; gap: var(--space-4);
+}
+.opt > p { color: var(--ink-soft); }
+.opt .re-figure { font-size: inherit; line-height: inherit; }
+.opt .facts dd .re-figure { font-weight: 600; }

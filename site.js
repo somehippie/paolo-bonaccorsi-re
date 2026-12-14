@@ -1,5 +1,7 @@
 /*
-  Real estate site, v2 behaviour. Plain JavaScript, no dependencies, no network calls.
+  Real estate site, v3 behaviour: one script for the homepage and the deeper pages (buying,
+  selling, options, Fremont). Each part starts only if its markup is on the page.
+  Plain JavaScript, no dependencies, no network calls.
   Everything a visitor types stays in this browser (localStorage, wrapped so the page
   still works when storage is blocked).
 */
@@ -8,7 +10,10 @@
 
   var doc = document;
   var root = doc.documentElement;
-  var KEY = 'pb-re-v2-';
+  var KEY = 'pb-re-v2-';   // kept from v2 so saved scenarios and checklists carry over
+  var page = doc.body.getAttribute('data-page') || 'home';
+  var ROOT = doc.body.getAttribute('data-root') || './';
+  function pageUrl(path) { return new URL(ROOT + path, location.href).href.split('#')[0]; }
 
   /* ---------- small helpers ---------- */
 
@@ -118,7 +123,7 @@
       });
       cards.forEach(function (c) { c.classList.toggle('is-current', c.getAttribute('data-town') === town); });
       var card = cards.filter(function (c) { return c.getAttribute('data-town') === town; })[0];
-      if (card) announce('Showing ' + card.querySelector('h4').textContent);
+      if (card) announce('Showing ' + card.querySelector('h3, h4').textContent);
     }
 
     labels.forEach(function (b) {
@@ -133,12 +138,22 @@
         select(current === town ? 'overview' : town);
       });
     });
+
+    // A link to #town-niles opens that town on the map.
+    function fromTownHash() {
+      var m = /^#town-([a-z-]+)$/.exec(location.hash || '');
+      if (!m || !cards.some(function (c) { return c.getAttribute('data-town') === m[1]; })) return;
+      select(m[1]);
+      plat.scrollIntoView();
+    }
+    fromTownHash();
+    window.addEventListener('hashchange', fromTownHash);
   })();
 
   /* ---------- buying or selling: one mode shared by the calculators and the steps ---------- */
 
   var modeListeners = [];
-  var mode = store.get('mode', 'buy') === 'sell' ? 'sell' : 'buy';
+  var mode = page === 'buy' || page === 'sell' ? page : (store.get('mode', 'buy') === 'sell' ? 'sell' : 'buy');
 
   function setMode(next, opts) {
     mode = next === 'sell' ? 'sell' : 'buy';
@@ -247,6 +262,7 @@
       var el = form.elements[name];
       if (!el) return;
       var v = values[name];
+      if (v === undefined) return;
       if (el instanceof RadioNodeList || (el.length && el[0] && el[0].type === 'radio')) {
         $$('input[name="' + name + '"]', form).forEach(function (r) { r.checked = String(r.value) === String(v); });
       } else if (el.getAttribute && el.getAttribute('data-kind') === 'money') {
@@ -261,16 +277,17 @@
     return location.origin + location.pathname + '#numbers?' + q;
   }
   var lastLink = '';
+  function remember(m, p) { store.set('last', { mode: m, params: p }); }
   var touchedCalc = false;
 
   /* ---------- buying: what a home costs per month ---------- */
 
-  // Freddie Mac PMMS, November 25, 2026; the 7/6 ARM is Mortgage Research Center's conforming average, November 25, 2026 (via Fortune)
-  var RATES = { 30: 7.21, 15: 6.54, arm7: 6.65 };
+  // Freddie Mac PMMS, December 10, 2026; the 7/6 ARM is Mortgage Research Center's conforming average, December 10, 2026 (via Fortune)
+  var RATES = { 30: 7.23, 15: 6.51, arm7: 6.88 };
   var RATE_SRC = {
-    30: "Freddie Mac's 30-year fixed average, November 25, 2026",
-    15: "Freddie Mac's 15-year fixed average, November 25, 2026",
-    arm7: "Mortgage Research Center's 7-year ARM average for conforming loans, November 25, 2026"
+    30: "Freddie Mac's 30-year fixed average, December 10, 2026",
+    15: "Freddie Mac's 15-year fixed average, December 10, 2026",
+    arm7: "Mortgage Research Center's 7-year ARM average for conforming loans, December 10, 2026"
   };
   var ARM_CAP = 5;   // Fannie Mae standard 7/6 SOFR ARM (plan 4928): 5 points first change, 1 after, 5 for life
   var TERM_TEXT = { 30: '30 years', 15: '15 years', arm7: '7-year ARM' };
@@ -373,16 +390,19 @@
     }
     var announceTotal = debounce(announce, 900);
 
+    var rememberLater = debounce(function () { remember('buy', params()); }, 400);
     form.addEventListener('input', function (e) {
       touchedCalc = true;
       if (e.target && e.target.name === 'rate') rateTouched = true;
       render(true);
+      rememberLater();
     });
     form.addEventListener('change', function (e) {
       if (e.target && e.target.name === 'years' && !rateTouched) {
         form.elements.rate.value = String(RATES[read().years]);
       }
       render(true);
+      rememberLater();
     });
     form.addEventListener('submit', function (e) { e.preventDefault(); });
     tidyOnBlur(form);
@@ -528,7 +548,8 @@
     }
     var announceTotal = debounce(announce, 900);
 
-    form.addEventListener('input', function () { touchedCalc = true; render(true); });
+    var rememberLater = debounce(function () { remember('sell', params()); }, 400);
+    form.addEventListener('input', function () { touchedCalc = true; render(true); rememberLater(); });
     form.addEventListener('submit', function (e) { e.preventDefault(); });
     tidyOnBlur(form);
     barRenderers.push(drawOnly);
@@ -648,7 +669,23 @@
     if (!EMAIL) return;
     var status = $('[data-status]', form);
     var include = doc.getElementById('c-numbers');
-    var SUBJECTS = { buy: 'Buying in Fremont', sell: 'Selling a home', other: 'A question from your website' };
+    var SUBJECTS = { buy: 'Free plan: buying in Fremont', sell: 'Free plan: selling a home', other: 'A question from your website' };
+    var includeRow = include ? include.closest('label') : null;
+    function numbersLink() {
+      if (buy || sell) {
+        var p = mode === 'sell' && sell ? sell.params() : (buy ? buy.params() : null);
+        return p ? linkFor(p) : '';
+      }
+      var last = store.get('last', null);
+      if (!last || !last.params) return '';
+      return pageUrl(last.mode === 'sell' ? 'sell/' : 'buy/') + '#numbers?' + new URLSearchParams(last.params).toString();
+    }
+    if (includeRow && !(buy || sell)) {
+      // On the homepage, offer the numbers only if the visitor ran a calculator on another page.
+      var hasLast = !!store.get('last', null);
+      includeRow.hidden = !hasLast;
+      if (hasLast) include.checked = true;
+    }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -656,9 +693,9 @@
       var msg = (doc.getElementById('c-msg').value || '').trim();
       var lines = ['Hi Paolo,', ''];
       if (msg) { lines.push(msg, ''); }
-      if (include && include.checked) {
-        var p = mode === 'sell' && sell ? sell.params() : (buy ? buy.params() : null);
-        if (p) lines.push('My numbers: ' + linkFor(p), '');
+      if (include && include.checked && !(includeRow && includeRow.hidden)) {
+        var link = numbersLink();
+        if (link) lines.push('My numbers: ' + link, '');
       }
       var href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(SUBJECTS[topic] || SUBJECTS.other) +
         '&body=' + encodeURIComponent(lines.join('\r\n'));
@@ -692,15 +729,42 @@
     if (h.indexOf('#numbers?') !== 0) return false;
     var p = {};
     new URLSearchParams(h.slice('#numbers?'.length)).forEach(function (v, k) { p[k] = v; });
-    setMode(p.mode === 'sell' ? 'sell' : 'buy');
-    if (p.mode === 'sell' && sell) sell.load(p);
-    else if (buy) buy.load(p);
+    var want = p.mode === 'sell' ? 'sell' : 'buy';
+    var here = want === 'sell' ? sell : buy;
+    if (!here) {
+      location.replace(pageUrl(want + '/') + h);
+      return true;
+    }
+    setMode(want);
+    here.load(p);
     var target = doc.getElementById('numbers');
     if (target) target.scrollIntoView();
     return true;
   }
 
+  /* ---------- links to the old one-page site: send them to where that section lives now ---------- */
+
+  function fromOldAnchor() {
+    if (page !== 'home') return false;
+    var id = (location.hash || '').slice(1);
+    if (!id || id.indexOf('?') !== -1 || doc.getElementById(id)) return false;
+    var dest = '';
+    if (id === 'numbers' || id === 'process') dest = (mode === 'sell' ? 'sell/' : 'buy/') + '#' + id;
+    else if (id === 'services') dest = 'buy/#help';
+    else if (id === 'saved') dest = 'buy/#saved';
+    else if (id === 'area' || id === 'market' || /^town-[a-z-]+$/.test(id)) dest = 'fremont/#' + id;
+    else if (id === 'work') {
+      var card = doc.getElementById('work-outlook');
+      if (card) card.scrollIntoView();
+      return true;
+    }
+    if (!dest) return false;
+    var parts = dest.split('#');
+    location.replace(pageUrl(parts[0]) + '#' + parts[1]);
+    return true;
+  }
+
   setMode(mode);
-  fromHash();
-  window.addEventListener('hashchange', fromHash);
+  fromHash() || fromOldAnchor();
+  window.addEventListener('hashchange', function () { fromHash() || fromOldAnchor(); });
 })();

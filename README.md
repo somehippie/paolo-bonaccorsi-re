@@ -7,8 +7,8 @@ the East Bay.
 
 ## About
 
-A single-page static site built on the shared Paolo Bonaccorsi design system,
-"re" flavor. Its character comes from the East Bay itself: drafting film,
+A small static site, a one-offer homepage plus Buying, Selling, Options and
+Fremont pages, built on the shared Paolo Bonaccorsi design system, "re" flavor. Its character comes from the East Bay itself: drafting film,
 survey ink and the gold of the hills in summer.
 
 | | |
@@ -31,13 +31,15 @@ The site carries the required California DRE disclosures:
 - American United Mortgage Corp, DRE #01864229
 
 Both numbers link to the DRE public lookup, in the top bar and in the TitleBlock
-in the footer. If either number or the brokerage affiliation changes, update
-`index.html` and redeploy. These are regulatory details, not decorative copy.
+in the footer, on every page. If either number or the brokerage affiliation
+changes, update every page and `404.html`, then redeploy. These are regulatory
+details, not decorative copy.
 
 ## Stack
 
-No build step, no dependencies, no framework. One HTML file plus the design
-system's stylesheets, and a few lines of inline script for the theme switch.
+No build step, no dependencies, no framework. Five HTML pages plus the design
+system's stylesheets, one page stylesheet (`site.css`) and one script
+(`site.js`) for the calculators, checklists, map, email composer and theme switch.
 
 | | |
 |---|---|
@@ -48,7 +50,12 @@ system's stylesheets, and a few lines of inline script for the theme switch.
 ## Structure
 
 ```
-index.html               the site: markup and page layout
+index.html               homepage: the free plan, four doors, recent work, contact
+buy/ sell/ options/      one page each, each ending with the same offer
+fremont/                 the town map and the market snapshot
+404.html                 not-found page with the navigation
+site.css, site.js        page styles, and the script for calculators, checklists, map and contact
+hills.jpg                hero photo; outlook-dining.jpg the recent-work photo (each with a 640px copy)
 design/tokens.css        design system tokens and type styles (generated, do not edit)
 design/components.css    flavor roles, Button and TitleBlock styles
 design/components/       usage notes and examples for Button and TitleBlock
@@ -56,7 +63,7 @@ design/components/       usage notes and examples for Button and TitleBlock
 
 ## Local development
 
-Open `index.html` in a browser.
+Serve the folder and open it in a browser; links between pages need a server.
 
 ```bash
 python -m http.server 8000
@@ -73,36 +80,32 @@ change.
 
 Every text colour is checked against its background and meets WCAG AA at
 minimum in both themes. Keyboard focus shows a solid 2px sky-blue outline.
-The page has no scroll animations, so there is no motion to reduce.
+The pages have no scroll animations, so there is no motion to reduce.
 
-## v3 preview: one offer up front, tools one click deeper
+## v3: one offer up front, tools one click deeper
 
-**Preview:** https://somehippie.github.io/paolo-bonaccorsi-re/v3/ (noindex). The root files stay the live site until v3 is promoted.
+**Promoted to the homepage on Dec 14, 2026.** The root pages are now v3. `v3/` and `v2/` are leftover noindex copies whose canonical links point at the root pages; delete them when convenient.
 
 The one-page site didn't point to one core service, and most visitors skim. v3 leads with one offer, a free move plan (one conversation; the visitor leaves with their numbers, their options and their next three steps, in writing), and moves the tools onto their own pages. The calculators, steps, map, snapshot and recent work are the live site's own blocks, carried over with their headings fitted to the new pages and the rates refreshed to December 10.
 
 | Page | What's on it |
 |---|---|
-| `v3/index.html` | The offer and one button, how the free plan works in three steps, four doors to the pages below, who you'll work with beside the recent sale, and the email composer |
-| `v3/buy/` | Monthly cost calculator (30-year, 15-year, 7-year ARM) with save and compare, the buyer steps and checklist, what I do for buyers |
-| `v3/sell/` | Net proceeds calculator, the seller steps and checklist, what I do for sellers beside the recent sale |
-| `v3/options/` | Down-payment programs, the 7-year ARM, co-buying, ADUs and 2 to 4 units, and the tax rules for sellers; each card dated and sourced |
-| `v3/fremont/` | The town map with its history, and the market snapshot |
-| `v3/404.html` | The not-found page with the new navigation; it only takes effect once promoted |
+| `index.html` | The offer and one button, how the free plan works in three steps, four doors to the pages below, who you'll work with, the recent sale, and the email composer |
+| `buy/` | Monthly cost calculator (30-year, 15-year, 7-year ARM) with save and compare, the buyer steps and checklist, what I do for buyers |
+| `sell/` | Net proceeds calculator, the seller steps and checklist, what I do for sellers, the recent sale |
+| `options/` | Down-payment programs, the 7-year ARM, co-buying, ADUs and 2 to 4 units, and the tax rules for sellers; each card dated and sourced |
+| `fremont/` | The town map with its history, and the market snapshot |
+| `404.html` | The not-found page with the navigation and links to the four pages |
 
-The recent-work card on the homepage and the Selling page carries Paolo's own photo of the 6035 Outlook Ave dining room (`outlook-dining.jpg`, with a 640px copy). The room keeps the colored lighting it had; only the garden seen through the back door is brightened, in natural colors. No location data is in the files.
+The recent-work card on the homepage and the Selling page carries Paolo's own photo of the 6035 Outlook Ave dining room (`outlook-dining.jpg`, with a 640px copy). The room keeps the colored lighting it had; the garden seen through the back door is brightened in natural colors, and a power cord at the fridge's top corner is retouched out. No location data is in the files.
 
 Every inner page ends with the same offer. Old links keep working: a `#numbers?...` link opens the matching calculator page, and `#area`, `#services`, `#process`, `#work`, `#saved` and `#town-...` on the homepage forward to where those sections live now. A calculator link the visitor ran can ride along in the email from the homepage.
 
-### Promote v3 to the site root
+### Promotion
 
-```
-python v3/promote.py
-```
+Done with `python v3/promote.py`, which wrote the pages to the root with their paths moved up a level, dropped the noindex lines, and replaced `site.css`, `site.js` and `404.html`. From here on, edit the root pages.
 
-It writes the pages to the root with their paths moved up a level, drops the noindex lines, and replaces `site.css`, `site.js` and `404.html`. It refuses to run if the root `index.html` changed after v3 was built; carry that change into the matching v3 page first, then rerun with `--force`. Afterwards check every page at 390px and 1280px in light and dark, delete `v3/` and the leftover `v2/`, and update the Stack and Structure sections above (five pages instead of one).
-
-### Refresh list once v3 is live
+### Refresh list
 
 | What | Where it lives | Source | When |
 |---|---|---|---|
@@ -164,7 +167,7 @@ Change the "Updated" date in the snapshot when you do.
 
 ### If the brokerage changes
 
-Update the broker's name and DRE number in the disclosure bar, the masthead lockup, the About paragraph, the Financing context card, the TitleBlock, the JSON-LD block and `404.html`, and update both DRE lookup links. A new palette goes in `design/tokens.css`, which is generated from the design kit.
+Update the broker's name and DRE number in the disclosure bar, the masthead lockup and the TitleBlock on every page and in `404.html`, in the About paragraph and the JSON-LD block on the homepage, and in the Financing context card on `buy/`, and update both DRE lookup links. A new palette goes in `design/tokens.css`, which is generated from the design kit.
 
 ### How this was built
 
