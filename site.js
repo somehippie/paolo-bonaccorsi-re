@@ -112,8 +112,11 @@
     var cards = $$('.town-card');
     var current = 'overview';
 
+    var hint = $('[data-map-hint]');
     function select(town) {
       current = town;
+      plat.classList.add('is-touched');
+      if (hint) hint.hidden = true;
       labels.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-town') === town)); });
       parcels.forEach(function (p) { p.classList.toggle('is-selected', p.getAttribute('data-town') === town); });
       edges.forEach(function (e) {

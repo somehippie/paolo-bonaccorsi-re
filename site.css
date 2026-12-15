@@ -149,6 +149,12 @@ section h2 { margin-bottom: var(--space-6); text-wrap: balance; }
 .parcel-edge.is-selected { opacity: 1; stroke-dasharray: 1; stroke-dashoffset: 0; animation: survey-draw .6s ease-out both; }
 @keyframes survey-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .parcel-edge.is-selected { animation: none; } }
+/* the map invites a first tap: a short hint, and the place names pulse twice until one is picked */
+.map-hint { color: var(--ink-soft); margin-bottom: var(--space-2); }
+.map-hint[hidden] { display: none; }
+.plat:not(.is-touched) .plat-label { animation: plat-invite 1.4s ease-in-out 0.6s 3; }
+@keyframes plat-invite { 0%, 100% { outline: 2px solid transparent; outline-offset: 0; } 50% { outline: 2px solid var(--accent); outline-offset: 3px; } }
+@media (prefers-reduced-motion: reduce) { .plat:not(.is-touched) .plat-label { animation: none; } }
 
 /* labels are HTML so they stay 14px at every map size; town labels are real buttons */
 .plat-label, .plat-note {
