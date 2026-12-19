@@ -117,7 +117,7 @@ Done with `python v3/promote.py`, which wrote the pages to the root with their p
 | Example price | `b-price` and `s-price` values and help text in `buy/` and `sell/` | The C.A.R. county median | With the monthly refresh |
 | Property tax default | `b-tax` value and help text in `buy/index.html` | Alameda County, tax rate area 12-013 | Each July |
 | Options facts | `options/index.html`: the "as of" date in the intro, each card's Status row and its sources | CalHFA, AC Boost, City of Fremont, Fannie Mae, IRS, Board of Equalization | Quarterly, and whenever a program opens or closes (Dream For All, AC Boost) |
-| Recent-work status | The Status record on the 6035 Outlook Ave card, in `index.html` and `sell/index.html` (keep the two in step) | Paolo | When the sale moves: in escrow, then closed |
+| Recent-work status | The Status record on the 6035 Outlook Ave card, in `index.html` and `sell/index.html` (keep the two in step), and the Recent work line in the homepage's why-me row | Paolo | When the sale moves: in escrow, then closed |
 
 ### Skim pass (Dec 19, 2026)
 
@@ -137,6 +137,22 @@ Most visitors skim, so this pass cut and chunked the copy and moved detail one t
 | Options page height | 11,354 px (13.5 screens) | 8,273 px (9.8 screens) |
 | Fremont page, words on the first screen | 134 | 106 |
 | Homepage words | 465 | 449 |
+
+### Value at a glance (Dec 19, 2026)
+
+Goal: a buyer, seller or industry professional who skims the first screen knows who Paolo is, why him, and how to reach him. NAR's 2026 Profile found 75% of buyers interviewed only one agent and 40% found theirs through a referral, so the site has to confirm a referral fast; buyers' top reasons for picking an agent are experience, honesty and reputation (NAR 2025 Generational Trends), and Nielsen Norman Group finds a page has about 10 seconds to make its value clear.
+
+| Change | Where |
+|---|---|
+| The hero lede names Paolo first: a Fremont native and licensed agent | `index.html` |
+| A why-me row under the offer: Fremont native, Numbers first, Recent work, Quick replies. Before the photo on phones, across the hero's foot on desktop | `index.html`, `site.css` (`.hero-proof`) |
+| "Get my free plan" is the last item in every page's header, as the primary button (hidden on the homepage below 960px, where the hero's button sits right under it) | Every page and `404.html`, `site.css` (`.nav-cta`) |
+| A reply promise: within one business day, in the why-me row, the contact intro and every closing offer | `index.html` and the four inner pages |
+| An optional phone field in the email composer; the number goes only into the visitor's own email | `index.html`, `site.js` (composer) |
+| One key phrase per block in full ink: the plan steps, the About, the reply promise | `index.html`, `site.css` |
+| The search and share description leads with who | `index.html` |
+
+The background line names the role without employers: "most recently as a technical program manager". Keep the reply promise only while it holds; if replies slow down, change it in all six places at once.
 
 ### How v3 was built
 

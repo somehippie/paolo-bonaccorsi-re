@@ -60,6 +60,12 @@ nav.top a[aria-current="page"] { font-weight: 600; text-decoration: underline; t
   padding: var(--space-1) var(--space-3); cursor: pointer; min-height: 32px;
 }
 .theme-toggle:hover { color: var(--ink); border-color: var(--ink); }
+/* the offer rides in every page's header: the same primary button as the hero, last in the row */
+nav.top a.nav-cta, nav.top a.nav-cta:hover { text-decoration: none; }
+/* on desktop the lockup and the whole nav, button included, share one row */
+@media (min-width: 960px) { nav.top { column-gap: var(--space-4); } }
+/* on a phone's homepage the hero's own button sits right below, so the header doesn't repeat it */
+@media (max-width: 959px) { body[data-page="home"] nav.top .nav-cta { display: none; } }
 
 /* ---- hero ---- */
 .hero { padding-block: var(--space-12); border-bottom: 1px solid var(--rule); }
@@ -80,6 +86,21 @@ nav.top a[aria-current="page"] { font-weight: 600; text-decoration: underline; t
   .hero-photo { margin: 0; }
   .hero-frame { aspect-ratio: 5 / 4; }
 }
+/* why me, at a glance: four short proofs right under the offer. On phones they come before the photo;
+   on desktop they run across the foot of the hero, under the copy and the photo. */
+.hero-proof { display: grid; gap: var(--space-4); margin-top: var(--space-8); }
+.hero-proof > div { display: grid; gap: var(--space-1); align-content: start; padding-top: var(--space-3); border-top: 1px solid var(--rule); }
+.hero-proof dt { font-weight: 600; color: var(--ink); }
+.hero-proof dd { font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+.hero-proof dd .re-figure { font-size: inherit; line-height: inherit; color: var(--ink); }
+@media (min-width: 600px) { .hero-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); } }
+@media (min-width: 960px) {
+  .hero-split > .hero-copy { grid-column: 1; grid-row: 1; }
+  .hero-split > .hero-photo { grid-column: 2; grid-row: 1; }
+  .hero-split > .hero-proof { grid-column: 1 / -1; grid-row: 2; margin-top: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* a few key words per block, in full ink, so a skim catches them */
+.step > p strong, .about-copy strong, .contact-block > p strong { font-weight: 600; color: var(--ink); }
 
 /* ---- sections ---- */
 section { padding-block: var(--space-12); border-bottom: 1px solid var(--rule); }

@@ -705,6 +705,8 @@
       var msg = (doc.getElementById('c-msg').value || '').trim();
       var lines = ['Hi Paolo,', ''];
       if (msg) { lines.push(msg, ''); }
+      var phone = ((doc.getElementById('c-phone') || {}).value || '').trim();
+      if (phone) lines.push('Please call me at ' + phone + '.', '');
       if (include && include.checked && !(includeRow && includeRow.hidden)) {
         var link = numbersLink();
         if (link) lines.push('My numbers: ' + link, '');
