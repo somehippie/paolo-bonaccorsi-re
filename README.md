@@ -84,7 +84,7 @@ The pages have no scroll animations, so there is no motion to reduce.
 
 ## v3: one offer up front, tools one click deeper
 
-**Promoted to the homepage on Dec 14, 2026.** The root pages are now v3. `v3/` and `v2/` are leftover noindex copies whose canonical links point at the root pages; delete them when convenient.
+**Promoted to the homepage on Dec 14, 2026.** The root pages are now v3. `v3/` and `v2/` are leftover folders: since Dec 19, 2026 their pages are noindex stubs that forward to the live pages, so old preview links still land somewhere current. Delete the folders when convenient.
 
 The one-page site didn't point to one core service, and most visitors skim. v3 leads with one offer, a free move plan (one conversation; the visitor leaves with their numbers, their options and their next three steps, in writing), and moves the tools onto their own pages. The calculators, steps, map, snapshot and recent work are the live site's own blocks, carried over with their headings fitted to the new pages and the rates refreshed to December 10.
 
@@ -93,7 +93,7 @@ The one-page site didn't point to one core service, and most visitors skim. v3 l
 | `index.html` | The offer and one button, how the free plan works in three steps, four doors to the pages below, who you'll work with, the recent sale, and the email composer |
 | `buy/` | Monthly cost calculator (30-year, 15-year, 7-year ARM) with save and compare, the buyer steps and checklist, what I do for buyers |
 | `sell/` | Net proceeds calculator, the seller steps and checklist, what I do for sellers, the recent sale |
-| `options/` | Down-payment programs, the 7-year ARM, co-buying, ADUs and 2 to 4 units, and the tax rules for sellers; each card dated and sourced |
+| `options/` | Down-payment programs, the 7-year ARM, co-buying, ADUs and 2 to 4 units, and the tax rules for sellers; each card shows its key facts, with who it fits, the fine print and the sources folded under Details and sources |
 | `fremont/` | The town map with its history, and the market snapshot |
 | `404.html` | The not-found page with the navigation and links to the four pages |
 
@@ -111,12 +111,32 @@ Done with `python v3/promote.py`, which wrote the pages to the root with their p
 
 | What | Where it lives | Source | When |
 |---|---|---|---|
-| County and Bay Area medians, county sales change, California days to sell | `.snapshot` in `fremont/index.html`, and its "Prices:" line | C.A.R. monthly Home Sales and Price Report | Monthly, after C.A.R. publishes (mid-month) |
+| County and Bay Area medians, county sales change, California days to sell | `.snapshot` in `fremont/index.html`, its "Prices:" line, and the one-sentence summary above the figures (`.snapshot-lede`) | C.A.R. monthly Home Sales and Price Report | Monthly, after C.A.R. publishes (mid-month) |
 | 30- and 15-year rates | `.snapshot` in `fremont/index.html`; the rate field and its help text in `buy/index.html`; `RATES` and `RATE_SRC` in `site.js`; the 7-year ARM card in `options/index.html` | Freddie Mac Primary Mortgage Market Survey | With the monthly refresh |
 | 7-year ARM (7/6) rate | `.snapshot`; `RATES.arm7` and `RATE_SRC.arm7` in `site.js`; the 7-year ARM card and the `rate=` in its "Try it" link in `options/index.html` | Mortgage Research Center averages, reported by Fortune | With the monthly refresh |
 | Example price | `b-price` and `s-price` values and help text in `buy/` and `sell/` | The C.A.R. county median | With the monthly refresh |
 | Property tax default | `b-tax` value and help text in `buy/index.html` | Alameda County, tax rate area 12-013 | Each July |
 | Options facts | `options/index.html`: the "as of" date in the intro, each card's Status row and its sources | CalHFA, AC Boost, City of Fremont, Fannie Mae, IRS, Board of Equalization | Quarterly, and whenever a program opens or closes (Dream For All, AC Boost) |
+| Recent-work status | The Status record on the 6035 Outlook Ave card, in `index.html` and `sell/index.html` (keep the two in step) | Paolo | When the sale moves: in escrow, then closed |
+
+### Skim pass (Dec 19, 2026)
+
+Most visitors skim, so this pass cut and chunked the copy and moved detail one tap deeper, following Nielsen Norman Group's web-writing research (concise, scannable text tested 124% more usable combined) and its guidance on deferring secondary content on mobile.
+
+| Change | Where |
+|---|---|
+| Each Options card leads with its one or two key facts (status, how much, the deadline); who it fits, the fine print and the sources fold under Details and sources. Printing opens every fold | `options/index.html`, `site.css` (`.opt-facts`, `.opt-more`), `site.js` (beforeprint) |
+| The recent-work card gained a Status record: four records, two by two on tablets and one row on desktop | `index.html`, `sell/index.html`, `site.css` |
+| Shorter copy: the four homepage doors, the About paragraphs, two buyer steps, the financing card, the Options intro note, the Fremont intro and town paragraph | All five pages |
+| The seller services card became three labelled rows: pricing, prep, marketing | `sell/index.html` |
+| The market snapshot opens with one plain sentence; November C.A.R. figures and the December 17 rates | `fremont/index.html`, `buy/`, `sell/`, `site.js` |
+
+| Measured locally at 390px | Before | After |
+|---|---|---|
+| Options page, words shown before any tap | 1,233 | 771 |
+| Options page height | 11,354 px (13.5 screens) | 8,273 px (9.8 screens) |
+| Fremont page, words on the first screen | 134 | 106 |
+| Homepage words | 465 | 449 |
 
 ### How v3 was built
 

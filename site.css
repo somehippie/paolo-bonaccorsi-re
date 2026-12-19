@@ -325,6 +325,8 @@ textarea:hover { border-color: var(--ink); }
 .snapshot { margin-top: var(--space-16); }
 .snapshot h3 { margin-bottom: var(--space-2); }
 .snapshot-meta { color: var(--ink-faint); margin-bottom: var(--space-4); }
+/* one plain sentence ahead of the figures, refreshed with them each month */
+.snapshot-lede { color: var(--ink-soft); max-width: 62ch; margin-bottom: var(--space-3); }
 .records {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   border: 1.5px solid var(--ink); border-radius: var(--radius-0); background: var(--surface);
@@ -358,14 +360,14 @@ textarea:hover { border-color: var(--ink); }
   .step::before { left: var(--space-4); top: var(--space-4); }
   .step > h3 { padding-left: calc(32px + var(--space-3)); min-height: 32px; display: flex; align-items: center; }
 }
-.step-checks summary {
+.step-checks summary, .opt-more summary {
   display: list-item; cursor: pointer; padding-block: var(--space-1);
   font-size: 14px; line-height: 1.5; font-weight: 600; color: var(--accent);
   border-radius: var(--radius-sm); width: fit-content;
 }
-.step-checks summary:hover { color: var(--accent-ink); }
+.step-checks summary:hover, .opt-more summary:hover { color: var(--accent-ink); }
 .step-progress { font-weight: 400; color: var(--ink-faint); margin-left: var(--space-2); }
-.step-checks[open] summary { margin-bottom: var(--space-2); }
+.step-checks[open] summary, .opt-more[open] summary { margin-bottom: var(--space-2); }
 .checks { list-style: none; margin: var(--space-1) 0 0; padding: 0; display: grid; gap: var(--space-2); }
 .checks label, .inline-check { display: flex; gap: var(--space-3); align-items: flex-start; cursor: pointer; }
 .checks span, .inline-check span { font-size: 17px; line-height: 1.4; color: var(--ink); }
@@ -414,6 +416,8 @@ footer > p { max-width: 70ch; }
   body[data-print="buy"] #panel-buy, body[data-print="sell"] #panel-sell { display: block !important; }
   body[data-print="steps"] #process [role="tabpanel"] { display: block !important; }
   body[data-print="steps"] .section-lede { display: none; }
+  /* site.js opens the Options details before printing; the toggle line itself stays off the page */
+  .opt-more > summary { display: none; }
 }
 
 /* 7-year ARM: what happens at the first adjustment */
@@ -474,10 +478,11 @@ footer > p { max-width: 70ch; }
 .work-photo .altered { color: var(--ink-soft); }
 .work-head { display: grid; gap: var(--space-4); align-content: start; }
 .work-head > p { color: var(--ink-soft); max-width: 62ch; }
-@media (min-width: 720px) { .work-card.has-photo .records { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* four records (home, listed, status, listing agent): stacked on phones, two by two on tablets, one row across on desktop */
+@media (min-width: 720px) { .work-card.has-photo .records { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 860px) {
   .work-card.has-photo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-6); align-items: start; }
-  .work-card.has-photo .records { grid-column: 1 / -1; }
+  .work-card.has-photo .records { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* inner pages: title, one-line promise, and links down the page */
@@ -523,12 +528,15 @@ footer > p { max-width: 70ch; }
   .opt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* a card left alone on its row takes the full width: summary on the left, facts on the right */
   .opt-grid > .opt:last-child:nth-child(odd) {
-    grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr;
+    grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr;
     column-gap: var(--space-8); align-items: start;
   }
   .opt-grid > .opt:last-child:nth-child(odd) > * { grid-column: 1; }
-  .opt-grid > .opt:last-child:nth-child(odd) > .facts { grid-column: 2; grid-row: 1 / -1; }
+  .opt-grid > .opt:last-child:nth-child(odd) > .opt-facts { grid-column: 2; grid-row: 1 / -1; }
 }
+/* each card shows its key facts; who it fits, the fine print and the sources fold under "Details and sources" */
+.opt-facts { display: grid; gap: var(--space-3); }
+.opt-more .sources { margin-top: var(--space-3); }
 .opt {
   background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-md);
   padding: var(--space-6); display: grid; gap: var(--space-4);

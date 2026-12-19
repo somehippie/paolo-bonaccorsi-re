@@ -285,12 +285,12 @@
 
   /* ---------- buying: what a home costs per month ---------- */
 
-  // Freddie Mac PMMS, December 10, 2026; the 7/6 ARM is Mortgage Research Center's conforming average, December 10, 2026 (via Fortune)
-  var RATES = { 30: 7.23, 15: 6.51, arm7: 6.88 };
+  // Freddie Mac PMMS, December 17, 2026; the 7/6 ARM is Mortgage Research Center's conforming average, December 16, 2026 (via Fortune)
+  var RATES = { 30: 7.15, 15: 6.55, arm7: 6.81 };
   var RATE_SRC = {
-    30: "Freddie Mac's 30-year fixed average, December 10, 2026",
-    15: "Freddie Mac's 15-year fixed average, December 10, 2026",
-    arm7: "Mortgage Research Center's 7-year ARM average for conforming loans, December 10, 2026"
+    30: "Freddie Mac's 30-year fixed average, December 17, 2026",
+    15: "Freddie Mac's 15-year fixed average, December 17, 2026",
+    arm7: "Mortgage Research Center's 7-year ARM average for conforming loans, December 16, 2026"
   };
   var ARM_CAP = 5;   // Fannie Mae standard 7/6 SOFR ARM (plan 4928): 5 points first change, 1 after, 5 for life
   var TERM_TEXT = { 30: '30 years', 15: '15 years', arm7: '7-year ARM' };
@@ -592,6 +592,15 @@
     doc.body.removeAttribute('data-print');
     reopened.forEach(function (d) { d.open = false; });
     reopened = [];
+  });
+  // The Options cards keep their fine print folded; a printout carries all of it, sources included.
+  var unfolded = [];
+  window.addEventListener('beforeprint', function () {
+    $$('details.opt-more').forEach(function (d) { if (!d.open) { d.open = true; unfolded.push(d); } });
+  });
+  window.addEventListener('afterprint', function () {
+    unfolded.forEach(function (d) { d.open = false; });
+    unfolded = [];
   });
 
   /* ---------- the checklist ---------- */
